@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            background-color: #f2f2f2;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background-image: url('https://s.france24.com/media/display/a05c53a6-f5a5-11ee-9356-005056bf30b7/w:980/TAG-India-election.jpg');   
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+        
+        }
+
+        div {
+            background-color: white;
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 5px gray;
+        }
+
+        input {
+            width: 80%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid gray;
+            border-radius: 4px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body><div>
+    enter your name<input type="text" id="name" placeholder="Enter your name"><br><br>
+    enter your age<input type="number" id="age" placeholder="Enter your age"><br><br>
+    <button onclick="vote()">check eligiblity</button>
+    <p id="result"></p></div>
+            <script>
+                function vote(){
+                    var name=document.getElementById("name").value;
+                    var age=document.getElementById("age").value;
+                    var result=document.getElementById("result");
+
+                    if(age>18){
+                        result.innerHTML="you are eligible"
+                    }else(
+                        result.innerHTML="you are not eligible"
+               )
+                }
+            </script>    
+</body>
+</html>

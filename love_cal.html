@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Ultimate Compatibility Calculator </title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #670717, #5e052a);
+      color: #fff;
+      padding-top: 60px;
+    }
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      width: 250px;
+      text-align: center;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background-color: #ff4d6d;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #ff1e56;
+      transform: scale(1.1);
+    }
+    #result, #comment, #loading {
+      margin-top: 25px;
+      font-size: 1.2em;
+    }
+    .fade-in {
+      animation: fadeIn 0.8s ease-in-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <h1> Welcome to the Ultimate Compatibility Calculator </h1>
+ 
+  <label>Enter your Instagram username:</label><br>
+  <input type="text" id="name1"><br><br>
+
+  <label>Enter your Partner’s Instagram username:</label><br>
+  <input type="text" id="name2"><br><br>
+ 
+  <button onclick="calculatelove()">Calculate</button>
+ 
+  <div id="loading"></div>
+  <div id="result"></div>
+  <div id="comment"></div>
+
+  <script>
+    function calculatelove() {
+      const name1 = document.getElementById('name1').value.trim();
+      const name2 = document.getElementById('name2').value.trim();
+      const loading = document.getElementById('loading');
+      const result = document.getElementById('result');
+      const comment = document.getElementById('comment');
+
+      result.innerHTML = "";
+      comment.innerHTML = "";
+      loading.innerHTML = "";
+
+      if (!name1 || !name2) {
+        alert("Please enter both usernames!");
+        return;
+      }
+
+      const funnyChecks = [
+        " Checking mutual followers...",
+        " Analyzing comment sections for jealousy...",
+        " Comparing number of likes on posts...",
+        " Consulting the Instagram Algorithm...",
+        " Calculating emotional compatibility...",
+        "Measuring meme-sharing frequency...",
+        " Checking DM activity... oh ",
+        " Finalizing cosmic love ratio..."
+      ];
+
+      let step = 0;
+      loading.innerHTML = funnyChecks[step];
+      const interval = setInterval(() => {
+        step++;
+        if (step < funnyChecks.length) {
+          loading.innerHTML = funnyChecks[step];
+        } else {
+          clearInterval(interval);
+          showResult(name1, name2);
+        }
+      }, 1000); // 1 sec delay between each funny step
+    }
+
+    function showResult(name1, name2) {
+      const loading = document.getElementById('loading');
+      const result = document.getElementById('result');
+      const comment = document.getElementById('comment');
+     
+      loading.innerHTML = " Results are in... ";
+
+      setTimeout(() => {
+        loading.innerHTML = "";
+        const lovePercentage = Math.floor(Math.random() * 101);
+
+        result.innerHTML = `
+          <p> ${name1}  vs  ${name2} </p>
+          <p>Compatibility Score: <b>${lovePercentage}%</b></p>
+        `;
+        result.classList.add("fade-in");
+
+        let message = "";
+        if (lovePercentage <= 25) {
+          message = " Oops! The universe says: stay away!";
+        } else if (lovePercentage <= 50) {
+          message = " Hmm... Maybe just friends with memes?";
+        } else if (lovePercentage <= 75) {
+          message = " You two vibe pretty well!";
+        } else {
+          message = " Perfect match! Instagram approves this love!";
+        }
+
+        comment.innerText = message;
+        comment.classList.add("fade-in");
+      }, 1500); // suspense delay
+    }
+  </script>
+</body>
+</html>
